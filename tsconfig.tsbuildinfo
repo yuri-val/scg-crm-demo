@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/ai.tsx","./src/api.ts","./src/dialogs.tsx","./src/main.tsx","./src/ui.tsx","./src/mock/browser.ts","./src/mock/seed.mjs","./src/mock/server.mjs","./src/pages/campaign.tsx","./src/pages/companies.tsx","./src/pages/companycard.tsx","./src/pages/pipeline.tsx","./src/pages/rules.tsx","./src/pages/today.tsx"],"version":"5.9.3"}

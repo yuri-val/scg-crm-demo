@@ -19,7 +19,14 @@ const JSONAPI = 'application/vnd.api+json';
 const AUTH_HEADERS = ['access-token', 'client', 'uid', 'expiry', 'token-type'];
 
 let db;
-const sessions = new Map();
+// Demo persistence: sessions survive page reloads (stored in localStorage).
+class SessionStore extends Map {
+  constructor() { super(); try { const raw = localStorage.getItem('scg_demo_sessions'); if (raw) for (const [k, v] of JSON.parse(raw)) super.set(k, v); } catch {} }
+  persist() { try { localStorage.setItem('scg_demo_sessions', JSON.stringify([...this.entries()])); } catch {} }
+  set(k, v) { super.set(k, v); this.persist(); return this; }
+  delete(k) { const r = super.delete(k); this.persist(); return r; }
+}
+const sessions = new SessionStore();
 function reset() { db = buildSeed({ today: TODAY, seed: SEED }); }
 reset();
 

@@ -162,7 +162,15 @@ export function CopilotPanel({ onClose, onAddPerson, userName }: { onClose: () =
     return reply({ role: 'ai', text: `I couldn't match “${text}” to a company or a known intent. Try “show overdue steps”, “first contact due”, “prepare campaign”, or just a company name like “Bosphorus”.`, actions: [{ label: 'Open command palette search', act: 'addPerson' }] });
   };
 
-  const chips = ['Show overdue steps', 'Who needs first contact?', 'Companies with no next step', 'Open pipeline'];
+  const chips = [
+  'Show overdue steps',
+  'Who needs first contact?',
+  'Companies with no next step',
+  'Open pipeline',
+  'Win rate / conversion',
+  'About to go cold / out of touch',
+  'Recommend next best action'
+];
 
   return (
     <motion.aside className="copilot" initial={{ opacity: 0, x: 40, scale: .98 }} animate={{ opacity: 1, x: 0, scale: 1 }} exit={{ opacity: 0, x: 40, scale: .98 }} transition={{ type: 'spring', stiffness: 260, damping: 28 }} aria-label="AI Copilot">

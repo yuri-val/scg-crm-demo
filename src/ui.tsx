@@ -173,6 +173,31 @@ export const CountUp = ({ value }: { value: number }) => {
   return <>{fmtNum(display)}</>;
 };
 
+// -----------------------------------------------------------------
+// 5️⃣  BENTO ITEM – physics‑feel micro‑motion component
+// -----------------------------------------------------------------
+export const BentoItem = ({
+  title,
+  value,
+  subtitle,
+  tone = "ok",
+  Icon,
+}: {
+  title: string;
+  value: number;
+  subtitle?: string;
+  tone?: string;
+  Icon: React.ReactNode;
+}) => (
+  <div className={`bento-item bento-${tone}`}>
+    <span className="bento-num">{value}</span>
+    <h3>{title}</h3>
+    {subtitle && <p>{subtitle}</p>}
+    <Icon size={16} />
+  </div>
+);
+
+
 export function useDebounced<T>(value: T, ms = 300): T {
   const [v, setV] = useState(value);
   useEffect(() => { const t = setTimeout(() => setV(value), ms); return () => clearTimeout(t); }, [value, ms]);

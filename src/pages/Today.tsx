@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { apiFetch, docBody, patchRaw } from '../api';
 import { LogDialog, PlanStepDialog, SnoozeDialog } from '../dialogs';
-import { Avatar, CountUp, Empty, ErrorPanel, Pill, Skeleton, enumLabel, errText, fmtDate, fmtNum, stepTone, toast, useEnums } from '../ui';
+import { Avatar, CountUp, Empty, ErrorPanel, Pill, Skeleton, BentoItem, enumLabel, errText, fmtDate, fmtNum, stepTone, toast, useEnums } from '../ui';
 import { motion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
 
@@ -78,12 +78,10 @@ export default function Today({ user }: { user: User }) {
           <h1>Good <span className="serif-accent">morning</span>, {firstName}</h1>
           <p className="sub">What’s overdue, what’s today, and who still needs a first contact. {data.date ? `Today is ${fmtDate(data.date)}.` : ''}</p>
         </div>
-        <div className="head-stats">
-          <div className="stat"><b><CountUp value={data.overdue?.length || 0} /></b><span>overdue</span></div>
-          <div className="stat"><b><CountUp value={data.today?.length || 0} /></b><span>today</span></div>
-          <div className="stat"><b><CountUp value={data.tomorrow?.length || 0} /></b><span>tomorrow</span></div>
-        </div>
-      </div>
+              <BentoItem title="Overdue" value={data.overdue?.length || 0} subtitle="oldest item" tone="red" Icon={AlertTriangle} />
+        <BentoItem title="Today" value={data.today?.length || 0} subtitle="" tone="gold" Icon={Sparkles} />
+        <BentoItem title="Tomorrow" value={data.tomorrow?.length || 0} subtitle="" tone="grey" Icon={Clock3} />
+</div>
 
       {(data.overdue || []).length > 0 && (
         <motion.div className="notice notice-gold" style={{ margin: '14px 0 0' }} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>

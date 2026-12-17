@@ -1,5 +1,7 @@
 # SCG CRM UI
 
+**Live demo for stakeholders:** https://yuri-val.github.io/scg-crm-demo/ — sign in with `alex.m@scg.example` / `crm-demo` (or the one-click demo buttons). The mock API runs entirely in the browser (`VITE_DEMO=1`, see `src/mock/`), so the link works standalone; data starts from the seed in every browser and changes made during a session stay in that visitor's browser.
+
 Vite + React 19 + TypeScript client for the CRM mock API (`/api/crm/v1`, spec: `../_spec/crm-ui-spec.md`).
 
 **Design — “Mission Control” (2026 AI-native).** Researched against current AI-UX / agent-UX patterns

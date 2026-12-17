@@ -6,7 +6,7 @@ import { Building2, Kanban, LayoutDashboard, Search, Send, ShieldCheck, Sparkles
 import { clearTokens, getList, getTokens, setOnUnauthorized, signIn, signOut, validateToken } from './api';
 import { PersonDialog } from './dialogs';
 import { CommandPalette, CopilotPanel } from './ai';
-import { Avatar, EnumProvider, Logo, Modal, Skeleton, Toasts, toast } from './ui';
+import { Avatar, EnumProvider, Logo, Modal, Skeleton, ThemeToggle, Toasts, toast } from './ui';
 import Today from './pages/Today';
 import Companies from './pages/Companies';
 import CompanyCard from './pages/CompanyCard';
@@ -141,6 +141,7 @@ function Shell() {
           <button type="button" className="crumb-back" aria-label="Go back" onClick={() => navigate(-1)}>←</button>
           <nav className="crumbs" aria-label="Breadcrumb"><Link to="/today" style={{ color: 'inherit', textDecoration: 'none' }}>Dashboard</Link><span>/</span><b>{pageTitle(location.pathname)}</b></nav>
           <div className="topbar-right">
+            <ThemeToggle />
             <button type="button" className="cmd-trigger" onClick={() => setPaletteOpen(true)} aria-label="Open command palette">
               <Search size={16} /><span className="growhint">Ask Copilot or search anything…</span><kbd>⌘K</kbd>
             </button>
@@ -242,7 +243,7 @@ function Login({ onSignIn }: { onSignIn: (e: string, p: string) => Promise<void>
   return (
     <div className="login-screen">
       <div className="login-card">
-        <div className="login-logo"><Logo /></div>
+        <div className="flex" style={{ justifyContent: 'space-between' }}><div className="login-logo"><Logo /></div><ThemeToggle iconOnly /></div>
         <h1>Sign in to <span className="serif-accent">CRM</span></h1>
         <p className="sub">Company memory and contact permission for DAX sales — no financial data, just who we talked to and whether we may write.</p>
         {error && <div className="login-err" role="alert">{error}</div>}

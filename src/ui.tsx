@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { Moon, Sun } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { apiFetch } from './api';
 
@@ -133,6 +134,23 @@ export const ErrorPanel = ({ error, onRetry }: { error: any; onRetry?: () => voi
     {onRetry && <button type="button" className="btn btn-ghost" onClick={onRetry}>Try again</button>}
   </div>
 );
+/** Light/dark toggle — persisted, defaults to the OS preference (Mission Control dark by design). */
+export const ThemeToggle = ({ iconOnly }: { iconOnly?: boolean }) => {
+  const [theme, setTheme] = useState<string>(() => {
+    try { return document.body.dataset.theme || localStorage.getItem('scg_theme') || (window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); } catch { return 'dark'; }
+  });
+  useEffect(() => {
+    document.body.dataset.theme = theme;
+    try { localStorage.setItem('scg_theme', theme); } catch { /* private mode */ }
+  }, [theme]);
+  const next = theme === 'dark' ? 'light' : 'dark';
+  return (
+    <button type="button" className="btn btn-ghost btn-sm" onClick={() => setTheme(next)} title={`Switch to ${next} theme`} aria-label={`Switch to ${next} theme`}>
+      {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}{!iconOnly && (theme === 'dark' ? 'Light' : 'Dark')}
+    </button>
+  );
+};
+
 export const Logo = ({ compact }: { compact?: boolean }) => (
   <span className="logo"><span className="logo-mark"><span className="logo-dot" /></span>{!compact && <span className="logo-text">SCG <b>CRM</b></span>}</span>
 );

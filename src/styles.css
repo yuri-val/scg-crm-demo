@@ -405,3 +405,81 @@ input.inp,select.inp,textarea.inp{width:100%;border:1px solid var(--line);border
 
 .shortcuts-grid{display:grid;grid-template-columns:1fr auto;gap:11px 22px;font-size:14px;color:var(--ink2);align-items:center}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+
+/* ================= LIGHT THEME (“Porcelain”) =================
+   Same Mission Control system, inverted: ivory glass, pastel aurora,
+   navy ink, spec §5.1 pill colors. Toggled via body[data-theme=light]. */
+body[data-theme="light"]{
+  color-scheme:light;
+  --ink:#131F33; --ink2:#33415C; --muted:#5C6B82; --faint:#8A97AC;
+  --line:rgba(19,31,51,.13); --line2:rgba(19,31,51,.08);
+  --glass:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.64));
+  --glass-solid:#FFFFFF;
+  --ok-bg:#E5F2E9; --ok-tx:#22663A;
+  --red-bg:#F9E9E8; --red-tx:#A3322A;
+  --gold-bg:#F6EEE3; --gold-tx:#8A6436;
+  --grey-bg:#EEF0F4; --grey-tx:#3B4656;
+  --blue-bg:#E7EEF6; --blue-tx:#164779;
+  --shadow:0 18px 44px rgba(19,31,51,.10),inset 0 1px 0 rgba(255,255,255,.85);
+  --grad-text:linear-gradient(92deg,#131F33 5%,#164779 55%,#8A6436 100%);
+  color:var(--ink);
+}
+body[data-theme="light"]::before{
+  background:
+    radial-gradient(38% 32% at 12% 8%,rgba(91,155,213,.20),transparent 70%),
+    radial-gradient(30% 26% at 88% 12%,rgba(198,156,109,.22),transparent 70%),
+    radial-gradient(46% 40% at 72% 92%,rgba(91,155,213,.13),transparent 70%),
+    linear-gradient(180deg,#ECF1F8,#F8F5EF 70%);
+}
+body[data-theme="light"] ::-webkit-scrollbar-thumb{background:rgba(19,31,51,.22)}
+body[data-theme="light"] ::-webkit-scrollbar-thumb:hover{background:rgba(19,31,51,.34)}
+body[data-theme="light"] option{background:#fff;color:var(--ink)}
+body[data-theme="light"] .nav-item:hover{background:rgba(19,31,51,.05);color:var(--ink)}
+body[data-theme="light"] .nav-item.active{background:var(--grad-primary);color:#fff;box-shadow:0 6px 20px rgba(22,71,121,.35)}
+body[data-theme="light"] .nav-item.active .ico{color:#F6E3C2}
+body[data-theme="light"] .nav-view:hover{background:rgba(19,31,51,.05);color:var(--ink)}
+body[data-theme="light"] .search-box{background:rgba(255,255,255,.7)}
+body[data-theme="light"] .cmd-trigger{background:rgba(255,255,255,.75)}
+body[data-theme="light"] .cmd-trigger:hover{color:var(--ink)}
+body[data-theme="light"] .btn:not(.btn-primary):not(.btn-gold):not(.btn-danger){background:rgba(255,255,255,.7)}
+body[data-theme="light"] .btn-ghost{background:rgba(255,255,255,.65)}
+body[data-theme="light"] .field input[type=text],body[data-theme="light"] .field input[type=password],body[data-theme="light"] .field input[type=email],body[data-theme="light"] .field input[type=date],body[data-theme="light"] .field input[type=url],body[data-theme="light"] .field input[type=number],body[data-theme="light"] .field select,body[data-theme="light"] .field textarea,body[data-theme="light"] input.inp,body[data-theme="light"] select.inp,body[data-theme="light"] textarea.inp{background:rgba(255,255,255,.85)}
+body[data-theme="light"] .f-select select{background:rgba(255,255,255,.7)}
+body[data-theme="light"] .search-inp{background:rgba(255,255,255,.7)}
+body[data-theme="light"] .seg{background:rgba(19,31,51,.06)}
+body[data-theme="light"] .seg button.on{background:var(--grad-primary);color:#fff}
+body[data-theme="light"] .tabs button.on{color:var(--ink)}
+body[data-theme="light"] .path-step.current{color:var(--ink)}
+body[data-theme="light"] .tbl tbody tr:hover{background:rgba(22,71,121,.045)}
+body[data-theme="light"] .skeleton{background:linear-gradient(90deg,rgba(19,31,51,.06) 25%,rgba(19,31,51,.13) 50%,rgba(19,31,51,.06) 75%);background-size:200% 100%}
+body[data-theme="light"] .notice-gold{color:#6E4E24;background:#FBF6EC;border-color:#EAD9BE}
+body[data-theme="light"] .notice-blue{color:#1D4E79;background:#EEF4FB;border-color:#CFDEEE}
+body[data-theme="light"] .notice-grey{background:rgba(255,255,255,.65)}
+body[data-theme="light"] .modal{background:linear-gradient(180deg,#FFFFFF,#F7F9FC);border-color:rgba(19,31,51,.14);box-shadow:0 32px 80px rgba(19,31,51,.28)}
+body[data-theme="light"] .cmdk-root{background:linear-gradient(180deg,#FFFFFF,#F3F6FB);border-color:rgba(19,31,51,.15);box-shadow:0 40px 100px rgba(19,31,51,.35)}
+body[data-theme="light"] .cmdk-input input{color:var(--ink)}
+body[data-theme="light"] .cmdk-item{color:var(--ink2)}
+body[data-theme="light"] .cmdk-item[data-selected="true"]{background:var(--blue-bg);color:var(--ink)}
+body[data-theme="light"] .copilot{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.7))}
+body[data-theme="light"] .insight-card{background:linear-gradient(135deg,#FBF3E4,rgba(255,255,255,.75))}
+body[data-theme="light"] .insight-card.blue{background:linear-gradient(135deg,#EAF2FA,rgba(255,255,255,.75))}
+body[data-theme="light"] .insight-card b{color:var(--ink)}
+body[data-theme="light"] .chat-msg.ai{background:rgba(255,255,255,.8)}
+body[data-theme="light"] .copilot-input input{background:rgba(255,255,255,.85)}
+body[data-theme="light"] .template-box{background:#F7F9FC;color:#33415C}
+body[data-theme="light"] .pipe-col{background:rgba(255,255,255,.55)}
+body[data-theme="light"] .pipe-card{background:rgba(255,255,255,.88)}
+body[data-theme="light"] .stat-tile{background:rgba(255,255,255,.65)}
+body[data-theme="light"] .reason-group{background:rgba(255,255,255,.4)}
+body[data-theme="light"] .reason-group-head{background:rgba(19,31,51,.035)}
+body[data-theme="light"] .radio-pill button{background:rgba(255,255,255,.65)}
+body[data-theme="light"] .switch input{background:rgba(19,31,51,.18)}
+body[data-theme="light"] .icon-btn{background:rgba(255,255,255,.75)}
+body[data-theme="light"] .crumb-back{background:rgba(255,255,255,.75)}
+body[data-theme="light"] .user-chip{background:rgba(255,255,255,.7)}
+body[data-theme="light"] kbd{background:rgba(19,31,51,.06)}
+body[data-theme="light"] .demo-users button{background:rgba(255,255,255,.65)}
+body[data-theme="light"] .list-card{background:rgba(255,255,255,.6)}
+body[data-theme="light"] .panel::before{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(46,109,168,.08),transparent 65%)}
+body[data-theme="light"] .copilot-toggle.off{background:rgba(255,255,255,.7);color:var(--gold-tx)}
+body[data-theme="light"] .copilot-chips button{background:rgba(198,156,109,.10)}
